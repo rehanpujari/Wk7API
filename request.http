@@ -1,0 +1,48 @@
+@api = http://localhost:3000/api/v1/tasks
+
+### 1. Create a task (201)
+# @name createTask
+POST {{api}}
+Content-Type: application/json
+
+{
+    "title": "Write project report",
+    "priority": "high"
+}
+
+###
+@id = {{createTask.response.body._id}}
+
+### 2. Create without a title (400)
+POST {{api}}
+Content-Type: application/json
+
+{
+    "description": "No title"
+}
+
+### 3. List all tasks (200)
+GET {{api}}
+
+### 4. Filter by status (200)
+GET {{api}}?status=done
+
+### 5. Get one task (200)
+GET {{api}}/{{id}}
+
+### 6. Unknown task id (404)
+GET {{api}}/000000000000000000000000
+
+### 7. Update a task (200)
+PATCH {{api}}/{{id}}
+Content-Type: application/json
+
+{
+    "status": "done"
+}
+
+### 9. Delete the task (204)
+DELETE {{api}}/{{id}}
+
+### 10. Read the deleted task (404)
+    GET {{api}}/{{id}}
